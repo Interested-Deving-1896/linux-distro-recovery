@@ -1,7 +1,7 @@
 import json
 import sys
-import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -34,6 +34,27 @@ class RepositoryIdentityTests(unittest.TestCase):
         old = policy["disallowed_canonical_references"][0]
         self.assertIn("penguins-recovery", old)
         self.assertIn("linux-distro-recovery", policy["canonical"]["https_url"])
+
+
+    def test_audit_detects_a_stale_canonical_repository_url(self):
+        policy = audit.load_policy()
+        old_url = policy["disallowed_canonical_references"][0]
+        fake_file = Path("README.md")
+        with patch.object(audit, "tracked_text_files", return_value=[
+            (fake_file, f"See {old_url} for the old repository.")
+        ]):
+            findings = audit.find_disallowed_references(policy)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0][0], "README.md")
+
+    def test_audit_allows_non_url_compatibility_names(self):
+        policy = audit.load_policy()
+        fake_file = Path("Makefile")
+        with patch.object(audit, "tracked_text_files", return_value=[
+            (fake_file, "install penguins-recovery CLI")
+        ]):
+            findings = audit.find_disallowed_references(policy)
+        self.assertEqual(findings, [])
 
     def test_canonical_slug_matches_owner_and_repository(self):
         policy = audit.load_policy()
