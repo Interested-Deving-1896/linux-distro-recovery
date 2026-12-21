@@ -34,7 +34,7 @@ def tracked_text_files():
         if not path.is_file() or any(part in SKIP_DIRS for part in path.parts):
             continue
         if path.suffix.lower() not in TEXT_SUFFIXES and path.name not in {
-            "Makefile", "Dockerfile", "Containerfile"
+            "Makefile", "Dockerfile", "Containerfile", "penguins-recovery"
         }:
             continue
         try:
