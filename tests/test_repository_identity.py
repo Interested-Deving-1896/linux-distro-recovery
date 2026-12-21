@@ -39,7 +39,7 @@ class RepositoryIdentityTests(unittest.TestCase):
     def test_audit_detects_a_stale_canonical_repository_url(self):
         policy = audit.load_policy()
         old_url = policy["disallowed_canonical_references"][0]
-        fake_file = Path("README.md")
+        fake_file = audit.ROOT / "README.md"
         with patch.object(audit, "tracked_text_files", return_value=[
             (fake_file, f"See {old_url} for the old repository.")
         ]):
@@ -49,7 +49,7 @@ class RepositoryIdentityTests(unittest.TestCase):
 
     def test_audit_allows_non_url_compatibility_names(self):
         policy = audit.load_policy()
-        fake_file = Path("Makefile")
+        fake_file = audit.ROOT / "Makefile"
         with patch.object(audit, "tracked_text_files", return_value=[
             (fake_file, "install penguins-recovery CLI")
         ]):
