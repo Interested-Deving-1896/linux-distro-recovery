@@ -45,7 +45,7 @@ The canonical repository identity is `Interested-Deving-1896/linux-distro-recove
 The former `penguins-recovery` name remains only as a compatibility identifier for
 existing CLI/install paths and historical references; it is not the canonical
 GitHub repository slug. See [Repository identity policy](docs/repository-identity.md)
-for the classification rules and read-only audit.
+for the classification rules and read-only audit. Validate locally with `python3 scripts/audit_repository_identity.py` and `python3 -m unittest discover -s tests -p 'test_repository_identity.py'`.
 
 ## Install
 
