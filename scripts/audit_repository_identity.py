@@ -51,6 +51,10 @@ def find_disallowed_references(policy: dict) -> list[tuple[str, int, str]]:
     ]
     findings = []
     for path, text in tracked_text_files():
+        # The policy necessarily contains the forbidden legacy URL patterns;
+        # do not audit the policy file against its own rule definitions.
+        if path.resolve() == POLICY_PATH.resolve():
+            continue
         for number, line in enumerate(text.splitlines(), start=1):
             for pattern in patterns:
                 if pattern.search(line):
