@@ -96,7 +96,7 @@ The downstream repositories `OpenOS-Project-OSP/penguins-recovery` and `OpenOS-P
 ## Origins
 
 <!-- AI:start:origins -->
-_Original project — no upstream influences recorded._
+This repository is independently maintained and integrates with upstream projects including `penguins-eggs`; see [INTEGRATIONS.md](INTEGRATIONS.md). Component-level source and license provenance is being reconciled separately.
 <!-- AI:end:origins -->
 
 ## Resources
@@ -125,5 +125,5 @@ for the underlying accessibility reference.
 ## License
 
 <!-- AI:start:license -->
-<!-- License not detected — add a LICENSE file to this repo. -->
+`LICENSE` contains GNU GPL Version 3 text, while GitHub repository metadata currently reports `NOASSERTION`. The intended SPDX grant, rights-holder authority, and component-level provenance remain under review; the license text is not being silently reinterpreted by this identity change.
 <!-- AI:end:license -->
