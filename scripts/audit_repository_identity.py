@@ -78,7 +78,7 @@ def classify_legacy_reference(path: Path, line: str) -> str:
         return "desktop-or-launcher-compatibility"
     if relative.startswith("docs/") or relative in {"README.md", "INTEGRATIONS.md"}:
         return "documentation-or-history"
-    return "source-reference-review"
+    return "legacy-product-and-artifact-identity"
 
 
 def find_legacy_references() -> list[tuple[str, int, str, str]]:
