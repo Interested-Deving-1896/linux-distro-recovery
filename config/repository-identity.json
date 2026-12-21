@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "canonical": {
+    "owner": "Interested-Deving-1896",
+    "repository": "linux-distro-recovery",
+    "slug": "Interested-Deving-1896/linux-distro-recovery",
+    "https_url": "https://github.com/Interested-Deving-1896/linux-distro-recovery",
+    "clone_url": "https://github.com/Interested-Deving-1896/linux-distro-recovery.git"
+  },
+  "legacy": {
+    "repository_slug": "penguins-recovery",
+    "status": "legacy-compatibility-identifier"
+  },
+  "approved_aliases": [
+    {
+      "value": "penguins-recovery",
+      "kind": "cli-and-historical-project-name",
+      "policy": "Preserve existing executable and install target until a separately reviewed compatibility migration exists."
+    },
+    {
+      "value": "/tmp/penguins-recovery-work",
+      "kind": "temporary-work-directory",
+      "policy": "Preserve until callers and cleanup behavior are migrated and tested."
+    },
+    {
+      "value": "penguins-eggs",
+      "kind": "upstream-integration",
+      "policy": "Not an alias for this repository; preserve as an external project identity."
+    }
+  ],
+  "disallowed_canonical_references": [
+    "https://github.com/Interested-Deving-1896/penguins-recovery",
+    "https://github.com/Interested-Deving-1896/penguins-recovery.git",
+    "git@github.com:Interested-Deving-1896/penguins-recovery.git"
+  ],
+  "non_goals": [
+    "GitHub repository rename",
+    "binary or service renames",
+    "tag or history rewriting",
+    "mirror writes or propagation",
+    "release, signing, deployment, or OTA activation"
+  ]
+}
