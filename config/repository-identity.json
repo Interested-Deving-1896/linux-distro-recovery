@@ -14,8 +14,8 @@
   "approved_aliases": [
     {
       "value": "penguins-recovery",
-      "kind": "cli-and-historical-project-name",
-      "policy": "Preserve existing executable and install target until a separately reviewed compatibility migration exists."
+      "kind": "legacy-product-cli-package-and-artifact-identity",
+      "policy": "Preserve established command, package, profile, hostname, service, artifact, and product-brand identifiers. The canonical GitHub repository slug is linux-distro-recovery; change installed or emitted identifiers only through a separately reviewed compatibility migration."
     },
     {
       "value": "/tmp/penguins-recovery-work",
