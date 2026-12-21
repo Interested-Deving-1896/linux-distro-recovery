@@ -39,13 +39,23 @@ Directory structure:
 ```
 <!-- AI:end:architecture -->
 
+
+
+## Repository identity
+
+The canonical repository identity is `Interested-Deving-1896/linux-distro-recovery`.
+The former `penguins-recovery` name remains only as a compatibility identifier for
+existing CLI/install paths and historical references; it is not the canonical
+GitHub repository slug. See [Repository identity policy](docs/repository-identity.md)
+for the classification rules and read-only audit.
+
 ## Install
 
 <!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
 
 ```bash
-git clone https://github.com/Interested-Deving-1896/penguins-recovery.git
-cd penguins-recovery
+git clone https://github.com/Interested-Deving-1896/linux-distro-recovery.git
+cd linux-distro-recovery
 ```
 
 ## Usage
@@ -71,10 +81,10 @@ All workflows are located in the `.github/workflows` directory. Ensure required 
 ## Mirror chain
 
 <!-- AI:start:mirror-chain -->
-This repo is maintained in [`Interested-Deving-1896/penguins-recovery`](https://github.com/Interested-Deving-1896/penguins-recovery) and mirrored through:
+The canonical source is [`Interested-Deving-1896/linux-distro-recovery`](https://github.com/Interested-Deving-1896/linux-distro-recovery). The downstream mirror names shown below still use the legacy slug and require a separate ownership/target verification before any mirror update. and mirrored through:
 
 ```
-Interested-Deving-1896/penguins-recovery  ──►  OpenOS-Project-OSP/penguins-recovery  ──►  OpenOS-Project-Ecosystem-OOC/penguins-recovery
+Interested-Deving-1896/linux-distro-recovery  ──►  OpenOS-Project-OSP/penguins-recovery  ──►  OpenOS-Project-Ecosystem-OOC/penguins-recovery
 ```
 
 Changes flow downstream automatically via the hourly mirror chain in
