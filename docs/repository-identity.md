@@ -1,0 +1,49 @@
+# Repository identity and compatibility policy
+
+## Canonical identity
+
+The canonical repository is [Interested-Deving-1896/linux-distro-recovery](https://github.com/Interested-Deving-1896/linux-distro-recovery).
+
+The former `penguins-recovery` name is retained only as a legacy compatibility identifier where changing it could break an installed command, an existing script, a temporary-work path, or historical provenance. It is not the canonical repository slug.
+
+The machine-readable policy is `config/repository-identity.json`.
+
+## Reuse of FSA identity reconciliation
+
+This repository follows the deterministic, explicit-identity approach used by FSA:
+
+- FSA's `scripts/includes/fsa-node-identity.sh` demonstrates explicit canonical identity and environment-aware classification.
+- FSA's `scripts/reconcile-org-refs.sh` demonstrates scoped reference inventories, exclusion rules, dry-run behavior, and avoiding writes to downstream mirrors.
+- FSA's `scripts/reconcile-identity-assets.sh` is specifically a branding-asset selector, not a repository-slug renamer; it is not invoked here.
+
+These are reusable patterns and components, not permission to run FSA's cross-repository or mirror mutation workflows from this project. This repository's identity audit is local, read-only, deterministic, and policy-driven.
+
+## Classification rules
+
+| Class | Treatment |
+|---|---|
+| Canonical repository URL / clone URL | Must use `Interested-Deving-1896/linux-distro-recovery`. |
+| Legacy CLI name `penguins-recovery` | Preserve for compatibility until a separate migration is tested. |
+| Temporary path `/tmp/penguins-recovery-work` | Preserve until every producer/consumer and cleanup path is migrated together. |
+| `penguins-eggs` | External upstream integration identity; never rewrite as this repository. |
+| Historical references and provenance | Retain where they describe actual history; label as historical. |
+| OSP/OOC mirror destinations | Require an explicit ownership and mirror-contract review; do not mutate in this change. |
+
+## Audit behavior
+
+Run:
+
+```bash
+python3 scripts/audit_repository_identity.py
+python3 -m unittest discover -s tests -p 'test_repository_identity.py'
+```
+
+The audit scans tracked text files for disallowed canonical repository URLs. It does not rewrite files, infer ownership, rename commands, or modify remote repositories. It emits a deterministic inventory of approved legacy aliases so reviewers can distinguish compatibility from stale canonical references.
+
+## License and provenance remain separate
+
+GitHub repository metadata currently reports `NOASSERTION`, while the repository contains GPLv3 license text. The presence of a license text file does not by itself establish the intended SPDX expression, copyright-holder authority, or the licenses of all bundled components. Keep the metadata and text evidence distinct until a rights-holder/provenance review resolves them.
+
+## Change boundaries
+
+A repository rename, command/service migration, tag rewrite, mirror update, release, signing operation, deployment, or OTA activation requires its own reviewed change and authorization. This policy does not trigger any of those operations.
