@@ -81,7 +81,7 @@ All workflows are located in the `.github/workflows` directory. Ensure required 
 <!-- AI:start:mirror-chain -->
 The canonical source is [`Interested-Deving-1896/linux-distro-recovery`](https://github.com/Interested-Deving-1896/linux-distro-recovery).
 
-The previously documented downstream destinations (`OpenOS-Project-OSP/penguins-recovery` and `OpenOS-Project-Ecosystem-OOC/penguins-recovery`) are retained as legacy references pending confirmation of their current repository identities, ownership, and mirror configuration. This change does not write to or propagate changes to either destination. Once verified, the mirror contract can be reconciled through the approved FSA mirror chain.
+The downstream repositories `OpenOS-Project-OSP/penguins-recovery` and `OpenOS-Project-Ecosystem-OOC/penguins-recovery` were verified to exist under their legacy slugs. They remain the current mirror destinations pending an FSA-coordinated rename/identity plan. This change does not write to or propagate changes to either destination.
 <!-- AI:end:mirror-chain -->
 
 ## Contributors
