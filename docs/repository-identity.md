@@ -38,7 +38,7 @@ python3 scripts/audit_repository_identity.py
 python3 -m unittest discover -s tests -p 'test_repository_identity.py'
 ```
 
-The audit scans tracked text files for disallowed canonical repository URLs. It does not rewrite files, infer ownership, rename commands, or modify remote repositories. It emits a deterministic inventory of approved legacy aliases so reviewers can distinguish compatibility from stale canonical references.
+The audit scans repository text files for disallowed canonical repository URLs and emits a line-by-line inventory of every remaining `penguins-recovery` occurrence with a path-based classification. It does not rewrite files, infer ownership, rename commands, or modify remote repositories. The inventory is a review aid; source references classified as `source-reference-review` still require human disposition.
 
 ## License and provenance remain separate
 
