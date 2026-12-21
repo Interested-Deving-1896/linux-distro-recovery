@@ -1,6 +1,6 @@
-# penguins-recovery integrations
+# linux-distro-recovery integrations
 
-External projects integrated into penguins-recovery builders, adapters, and scripts.
+External projects integrated into linux-distro-recovery builders, adapters, and scripts.
 
 ## Builders
 
