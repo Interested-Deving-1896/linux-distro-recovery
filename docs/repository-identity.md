@@ -27,7 +27,7 @@ These are reusable patterns and components, not permission to run FSA's cross-re
 | Temporary path `/tmp/penguins-recovery-work` | Preserve until every producer/consumer and cleanup path is migrated together. |
 | `penguins-eggs` | External upstream integration identity; never rewrite as this repository. |
 | Historical references and provenance | Retain where they describe actual history; label as historical. |
-| OSP/OOC mirror destinations | Require an explicit ownership and mirror-contract review; do not mutate in this change. |
+| OSP/OOC mirror destinations | Both legacy-slug repositories were verified to exist publicly; preserve their current slugs until the FSA mirror contract and rename sequence are reviewed. No mirror mutation is performed in this change. |
 
 ## Audit behavior
 
