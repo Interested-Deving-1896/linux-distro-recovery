@@ -72,7 +72,7 @@ def classify_legacy_reference(path: Path, line: str) -> str:
         return "legacy-mirror-repository"
     if "/tmp/penguins-recovery-work" in lowered:
         return "temporary-work-path"
-    if relative.startswith("bin/") or "install-cli" in lowered or "bindir" in lowered:
+    if relative.startswith("bin/") or "install-cli" in lowered or "bindir" in lowered or " cli" in lowered:
         return "cli-compatibility"
     if relative.startswith("gui/") or relative.endswith(".desktop"):
         return "desktop-or-launcher-compatibility"
