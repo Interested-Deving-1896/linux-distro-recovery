@@ -56,6 +56,16 @@ class RepositoryIdentityTests(unittest.TestCase):
             findings = audit.find_disallowed_references(policy)
         self.assertEqual(findings, [])
 
+
+    def test_legacy_inventory_classifies_cli_and_mirror_references(self):
+        with patch.object(audit, "tracked_text_files", return_value=[
+            (audit.ROOT / "Makefile", "install penguins-recovery CLI"),
+            (audit.ROOT / "README.md", "OpenOS-Project-OSP/penguins-recovery"),
+        ]):
+            inventory = audit.find_legacy_references()
+        classes = [item[2] for item in inventory]
+        self.assertEqual(classes, ["cli-compatibility", "legacy-mirror-repository"])
+
     def test_canonical_slug_matches_owner_and_repository(self):
         policy = audit.load_policy()
         self.assertEqual(
