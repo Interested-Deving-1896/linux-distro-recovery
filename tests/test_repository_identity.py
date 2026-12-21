@@ -51,7 +51,7 @@ class RepositoryIdentityTests(unittest.TestCase):
         policy = audit.load_policy()
         fake_file = audit.ROOT / "Makefile"
         with patch.object(audit, "tracked_text_files", return_value=[
-            (fake_file, "install penguins-recovery CLI")
+            (fake_file, "install-cli penguins-recovery CLI")
         ]):
             findings = audit.find_disallowed_references(policy)
         self.assertEqual(findings, [])
