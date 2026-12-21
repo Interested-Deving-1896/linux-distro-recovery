@@ -62,6 +62,41 @@ def find_disallowed_references(policy: dict) -> list[tuple[str, int, str]]:
     return findings
 
 
+
+def classify_legacy_reference(path: Path, line: str) -> str:
+    relative = path.relative_to(ROOT).as_posix()
+    lowered = line.lower()
+    if relative == "config/repository-identity.json":
+        return "identity-policy-definition"
+    if "openos-project-osp/" in lowered or "openos-project-ecosystem-ooc/" in lowered:
+        return "legacy-mirror-repository"
+    if "/tmp/penguins-recovery-work" in lowered:
+        return "temporary-work-path"
+    if relative.startswith("bin/") or "install-cli" in lowered or "bindir" in lowered:
+        return "cli-compatibility"
+    if relative.startswith("gui/") or relative.endswith(".desktop"):
+        return "desktop-or-launcher-compatibility"
+    if relative.startswith("docs/") or relative in {"README.md", "INTEGRATIONS.md"}:
+        return "documentation-or-history"
+    return "source-reference-review"
+
+
+def find_legacy_references() -> list[tuple[str, int, str, str]]:
+    """Return every text-file occurrence of the legacy name with a path-based class."""
+    findings = []
+    token = re.compile(r"penguins-recovery", re.IGNORECASE)
+    for path, text in tracked_text_files():
+        for number, line in enumerate(text.splitlines(), start=1):
+            if token.search(line):
+                findings.append((
+                    str(path.relative_to(ROOT)),
+                    number,
+                    classify_legacy_reference(path, line),
+                    line.strip(),
+                ))
+    return findings
+
+
 def main() -> int:
     try:
         policy = load_policy()
@@ -81,6 +116,11 @@ def main() -> int:
         for path, number, line in findings:
             print(f"{path}:{number}: {line}")
         return 1
+
+    legacy_inventory = find_legacy_references()
+    print(f"Legacy-name inventory: {len(legacy_inventory)} occurrence(s)")
+    for path, number, classification, line in legacy_inventory:
+        print(f"  {classification}: {path}:{number}: {line}")
 
     print("No disallowed stale canonical repository URLs found.")
     return 0
