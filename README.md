@@ -1,7 +1,7 @@
 [update-readmes]   Mode: rewrite — migrating to template structure...
-# penguins-recovery
+# linux-distro-recovery
 
-[![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/penguins-recovery) [![KDE Eco](https://img.shields.io/badge/KDE%20Eco-certified-brightgreen?logo=kde&logoColor=white&style=flat-square)](https://eco.kde.org/) [![Blue Angel](https://img.shields.io/badge/Blue%20Angel-DE--UZ%20215-0055a4?style=flat-square)](https://www.blauer-engel.de/en/certification/criteria)
+[![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/linux-distro-recovery) [![KDE Eco](https://img.shields.io/badge/KDE%20Eco-certified-brightgreen?logo=kde&logoColor=white&style=flat-square)](https://eco.kde.org/) [![Blue Angel](https://img.shields.io/badge/Blue%20Angel-DE--UZ%20215-0055a4?style=flat-square)](https://www.blauer-engel.de/en/certification/criteria)
 
 
 
@@ -38,8 +38,6 @@ Directory structure:
 └── README.md              # Project documentation
 ```
 <!-- AI:end:architecture -->
-
-
 
 ## Repository identity
 
@@ -81,15 +79,9 @@ All workflows are located in the `.github/workflows` directory. Ensure required 
 ## Mirror chain
 
 <!-- AI:start:mirror-chain -->
-The canonical source is [`Interested-Deving-1896/linux-distro-recovery`](https://github.com/Interested-Deving-1896/linux-distro-recovery). The downstream mirror names shown below still use the legacy slug and require a separate ownership/target verification before any mirror update. and mirrored through:
+The canonical source is [`Interested-Deving-1896/linux-distro-recovery`](https://github.com/Interested-Deving-1896/linux-distro-recovery).
 
-```
-Interested-Deving-1896/linux-distro-recovery  ──►  OpenOS-Project-OSP/penguins-recovery  ──►  OpenOS-Project-Ecosystem-OOC/penguins-recovery
-```
-
-Changes flow downstream automatically via the hourly mirror chain in
-[`fork-sync-all`](https://github.com/Interested-Deving-1896/fork-sync-all).
-Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-Deving-1896`.
+The previously documented downstream destinations (`OpenOS-Project-OSP/penguins-recovery` and `OpenOS-Project-Ecosystem-OOC/penguins-recovery`) are retained as legacy references pending confirmation of their current repository identities, ownership, and mirror configuration. This change does not write to or propagate changes to either destination. Once verified, the mirror contract can be reconciled through the approved FSA mirror chain.
 <!-- AI:end:mirror-chain -->
 
 ## Contributors
@@ -125,7 +117,7 @@ WCAG 2.1 AA HTML compliance, audio overview (espeak-ng), and Braille output (lib
 
 
 
-Run the [Check Accessibility](https://github.com/Interested-Deving-1896/penguins-recovery/actions/workflows/check-accessibility.yml)
+Run the [Check Accessibility](https://github.com/Interested-Deving-1896/linux-distro-recovery/actions/workflows/check-accessibility.yml)
 workflow to generate the first report and accessibility artifacts.
 See the [W3C Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 for the underlying accessibility reference.
