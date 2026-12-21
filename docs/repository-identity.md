@@ -23,7 +23,7 @@ These are reusable patterns and components, not permission to run FSA's cross-re
 | Class | Treatment |
 |---|---|
 | Canonical repository URL / clone URL | Must use `Interested-Deving-1896/linux-distro-recovery`. |
-| Legacy CLI name `penguins-recovery` | Preserve for compatibility until a separate migration is tested. |
+| Legacy CLI, package, profile, hostname, service, and artifact identifiers | Preserve the `penguins-recovery` product identity where it is part of installed interfaces or emitted artifacts; any coordinated rebrand requires a separate migration. |
 | Temporary path `/tmp/penguins-recovery-work` | Preserve until every producer/consumer and cleanup path is migrated together. |
 | `penguins-eggs` | External upstream integration identity; never rewrite as this repository. |
 | Historical references and provenance | Retain where they describe actual history; label as historical. |
@@ -38,7 +38,7 @@ python3 scripts/audit_repository_identity.py
 python3 -m unittest discover -s tests -p 'test_repository_identity.py'
 ```
 
-The audit scans repository text files for disallowed canonical repository URLs and emits a line-by-line inventory of every remaining `penguins-recovery` occurrence with a path-based classification. It does not rewrite files, infer ownership, rename commands, or modify remote repositories. The inventory is a review aid; source references classified as `source-reference-review` still require human disposition.
+The audit scans repository text files for disallowed canonical repository URLs and emits a line-by-line inventory of every remaining `penguins-recovery` occurrence with a path-based classification. It does not rewrite files, infer ownership, rename commands, or modify remote repositories. The inventory is a review aid; source and artifact references classified as `legacy-product-and-artifact-identity` are intentional compatibility/product identifiers, not canonical repository URLs.
 
 ## License and provenance remain separate
 
