@@ -1,0 +1,38 @@
+name: Repository Identity
+
+on:
+  pull_request:
+    paths:
+      - "config/repository-identity.json"
+      - "docs/repository-identity.md"
+      - "scripts/audit_repository_identity.py"
+      - "tests/test_repository_identity.py"
+      - ".github/workflows/repository-identity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "config/repository-identity.json"
+      - "docs/repository-identity.md"
+      - "scripts/audit_repository_identity.py"
+      - "tests/test_repository_identity.py"
+      - ".github/workflows/repository-identity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  identity-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Audit canonical repository identity
+        run: python3 scripts/audit_repository_identity.py
+      - name: Test identity policy
+        run: python3 -m unittest discover -s tests -p 'test_repository_identity.py' -v

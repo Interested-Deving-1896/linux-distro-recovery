@@ -1,7 +1,6 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
-# penguins-recovery
+# linux-distro-recovery
 
-[![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/penguins-recovery) [![KDE Eco](https://img.shields.io/badge/KDE%20Eco-certified-brightgreen?logo=kde&logoColor=white&style=flat-square)](https://eco.kde.org/) [![Blue Angel](https://img.shields.io/badge/Blue%20Angel-DE--UZ%20215-0055a4?style=flat-square)](https://www.blauer-engel.de/en/certification/criteria)
+[![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/linux-distro-recovery) [![KDE Eco](https://img.shields.io/badge/KDE%20Eco-certified-brightgreen?logo=kde&logoColor=white&style=flat-square)](https://eco.kde.org/) [![Blue Angel](https://img.shields.io/badge/Blue%20Angel-DE--UZ%20215-0055a4?style=flat-square)](https://www.blauer-engel.de/en/certification/criteria)
 
 
 
@@ -39,13 +38,21 @@ Directory structure:
 ```
 <!-- AI:end:architecture -->
 
+## Repository identity
+
+The canonical repository identity is `Interested-Deving-1896/linux-distro-recovery`.
+The former `penguins-recovery` name remains only as a compatibility identifier for
+existing CLI/install paths and historical references; it is not the canonical
+GitHub repository slug. See [Repository identity policy](docs/repository-identity.md)
+for the classification rules and read-only audit. Validate locally with `python3 scripts/audit_repository_identity.py` and `python3 -m unittest discover -s tests -p 'test_repository_identity.py'`.
+
 ## Install
 
 <!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
 
 ```bash
-git clone https://github.com/Interested-Deving-1896/penguins-recovery.git
-cd penguins-recovery
+git clone https://github.com/Interested-Deving-1896/linux-distro-recovery.git
+cd linux-distro-recovery
 ```
 
 ## Usage
@@ -71,15 +78,9 @@ All workflows are located in the `.github/workflows` directory. Ensure required 
 ## Mirror chain
 
 <!-- AI:start:mirror-chain -->
-This repo is maintained in [`Interested-Deving-1896/penguins-recovery`](https://github.com/Interested-Deving-1896/penguins-recovery) and mirrored through:
+The canonical source is [`Interested-Deving-1896/linux-distro-recovery`](https://github.com/Interested-Deving-1896/linux-distro-recovery).
 
-```
-Interested-Deving-1896/penguins-recovery  ──►  OpenOS-Project-OSP/penguins-recovery  ──►  OpenOS-Project-Ecosystem-OOC/penguins-recovery
-```
-
-Changes flow downstream automatically via the hourly mirror chain in
-[`fork-sync-all`](https://github.com/Interested-Deving-1896/fork-sync-all).
-Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-Deving-1896`.
+The downstream repositories `OpenOS-Project-OSP/penguins-recovery` and `OpenOS-Project-Ecosystem-OOC/penguins-recovery` were verified to exist under their legacy slugs. They remain the current mirror destinations pending an FSA-coordinated rename/identity plan. This change does not write to or propagate changes to either destination.
 <!-- AI:end:mirror-chain -->
 
 ## Contributors
@@ -95,7 +96,7 @@ Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-
 ## Origins
 
 <!-- AI:start:origins -->
-_Original project — no upstream influences recorded._
+This repository is independently maintained and integrates with upstream projects including `penguins-eggs`; see [INTEGRATIONS.md](INTEGRATIONS.md). Component-level source and license provenance is being reconciled separately.
 <!-- AI:end:origins -->
 
 ## Resources
@@ -115,7 +116,7 @@ WCAG 2.1 AA HTML compliance, audio overview (espeak-ng), and Braille output (lib
 
 
 
-Run the [Check Accessibility](https://github.com/Interested-Deving-1896/penguins-recovery/actions/workflows/check-accessibility.yml)
+Run the [Check Accessibility](https://github.com/Interested-Deving-1896/linux-distro-recovery/actions/workflows/check-accessibility.yml)
 workflow to generate the first report and accessibility artifacts.
 See the [W3C Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 for the underlying accessibility reference.
@@ -124,5 +125,5 @@ for the underlying accessibility reference.
 ## License
 
 <!-- AI:start:license -->
-<!-- License not detected — add a LICENSE file to this repo. -->
+`LICENSE` contains GNU GPL Version 3 text, while GitHub repository metadata currently reports `NOASSERTION`. The intended SPDX grant, rights-holder authority, and component-level provenance remain under review; the license text is not being silently reinterpreted by this identity change.
 <!-- AI:end:license -->
